@@ -1,307 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123d2d">
-  <title>Mahanth Foundation | Together We Make a Difference</title>
-  <style>
-    :root {
-      --green: #123d2d;
-      --green-2: #1d5940;
-      --gold: #d5ad59;
-      --cream: #f7f5ed;
-      --ink: #1d2922;
-      --muted: #66736a;
-      --white: #fff;
-      --line: rgba(18,61,45,.13);
-      --shadow: 0 18px 50px rgba(18,61,45,.09);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
-    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: #fff; line-height: 1.6; }
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(1140px, calc(100% - 40px)); margin: 0 auto; }
-    .topbar { background: var(--green); color: #e9eee8; font-size: 12px; letter-spacing: .04em; padding: 8px 0; }
-    .topbar .container { display:flex; justify-content:space-between; gap:16px; }
-    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-    .nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
-    .brand { display:flex; align-items:center; gap:12px; font-weight:800; color:var(--green); letter-spacing:.02em; }
-    .brand-mark { width:42px; height:42px; border-radius:13px; display:grid; place-items:center; background:var(--green); color:var(--gold); font-size:22px; }
-    .brand small { display:block; color:var(--muted); font-size:9px; font-weight:700; letter-spacing:.2em; margin-top:-3px; }
-    .links { display:flex; align-items:center; gap:25px; font-size:13px; font-weight:650; color:#44534a; }
-    .links a:hover { color:var(--green-2); }
-    .btn { display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:999px; padding:13px 22px; font-weight:750; font-size:13px; cursor:pointer; transition:.2s ease; }
-    .btn:hover { transform:translateY(-2px); }
-    .btn-gold { background:var(--gold); color:#1d2c21; box-shadow:0 8px 20px rgba(213,173,89,.22); }
-    .btn-green { background:var(--green); color:white; }
-    .menu-btn { display:none; border:1px solid var(--line); background:white; color:var(--green); border-radius:10px; padding:9px 12px; font-size:20px; }
-    .hero { background: radial-gradient(circle at 85% 20%, rgba(213,173,89,.17), transparent 28%), linear-gradient(130deg,#103626 0%,#174a35 60%,#1e5a40 100%); color:white; padding:105px 0 100px; overflow:hidden; position:relative; }
-    .hero:after { content:""; position:absolute; width:420px; height:420px; border:1px solid rgba(255,255,255,.10); border-radius:50%; right:-120px; bottom:-260px; box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.02); }
-    .eyebrow { display:inline-flex; align-items:center; gap:10px; color:var(--gold); text-transform:uppercase; letter-spacing:.2em; font-size:11px; font-weight:800; }
-    .eyebrow:before { content:""; width:28px; height:1px; background:currentColor; }
-    h1 { font-family: Georgia, "Times New Roman", serif; font-weight:500; font-size:clamp(44px,7vw,76px); line-height:1.06; letter-spacing:-.04em; max-width:760px; margin:22px 0; }
-    h1 span { color:var(--gold); font-style:italic; }
-    .hero p { max-width:590px; color:rgba(255,255,255,.78); font-size:16px; margin:0 0 30px; }
-    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
-    .btn-outline { border:1px solid rgba(255,255,255,.35); color:white; background:transparent; }
-    .hero-note { margin-top:65px; display:flex; align-items:center; gap:18px; color:rgba(255,255,255,.65); font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
-    .hero-note:before { content:""; width:52px; height:1px; background:var(--gold); }
-    section { padding:88px 0; }
-    .section-head { max-width:680px; margin-bottom:38px; }
-    .section-head .eyebrow { color:var(--green-2); }
-    h2 { font-family:Georgia, "Times New Roman", serif; color:var(--green); font-size:clamp(34px,4.5vw,49px); line-height:1.13; font-weight:500; letter-spacing:-.03em; margin:14px 0; }
-    .section-head p { color:var(--muted); margin:0; font-size:15px; }
-    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:65px; align-items:center; }
-    .about-panel { background:var(--cream); border-radius:24px; min-height:290px; padding:38px; display:flex; flex-direction:column; justify-content:space-between; border:1px solid #eeeadd; }
-    .quote-mark { color:var(--gold); font:70px Georgia,serif; line-height:.7; }
-    .about-panel blockquote { margin:20px 0; color:var(--green); font:italic 27px/1.35 Georgia,serif; }
-    .about-panel small { color:var(--muted); letter-spacing:.12em; text-transform:uppercase; font-weight:700; font-size:10px; }
-    .about-copy p { color:var(--muted); font-size:15px; }
-    .values { display:flex; gap:24px; flex-wrap:wrap; margin-top:25px; }
-    .value { border-left:2px solid var(--gold); padding-left:12px; }
-    .value strong { display:block; color:var(--green); font-size:14px; }
-    .value span { color:var(--muted); font-size:12px; }
-    .services { background:var(--cream); }
-    .service-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-    .service-card { background:white; padding:28px; border:1px solid #eeece3; border-radius:18px; min-height:225px; transition:.2s; }
-    .service-card:hover { transform:translateY(-5px); box-shadow:var(--shadow); }
-    .service-icon { width:48px; height:48px; border-radius:14px; display:grid; place-items:center; background:#f4efdf; font-size:23px; margin-bottom:22px; }
-    .service-card h3 { margin:0 0 9px; color:var(--green); font:500 23px Georgia,serif; }
-    .service-card p { margin:0; color:var(--muted); font-size:13px; }
-    .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .gallery-placeholder { min-height:190px; border:1.5px dashed #c8d1c8; border-radius:16px; background:linear-gradient(145deg,#f8faf6,#f1f4ed); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#758378; text-align:center; padding:20px; }
-    .gallery-placeholder span { font-size:28px; margin-bottom:8px; }
-    .gallery-placeholder strong { color:var(--green); font-size:13px; }
-    .gallery-placeholder small { font-size:11px; margin-top:3px; }
-    .donate { background:var(--green); color:white; position:relative; overflow:hidden; }
-    .donate .section-head .eyebrow { color:var(--gold); }
-    .donate h2 { color:white; }
-    .donate .section-head p { color:rgba(255,255,255,.7); }
-    .donate-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:25px; align-items:stretch; }
-    .donate-card { background:white; color:var(--ink); border-radius:20px; padding:32px; }
-    .donate-card h3 { color:var(--green); font:500 25px Georgia,serif; margin:0 0 8px; }
-    .donate-card p { color:var(--muted); font-size:13px; margin:0 0 22px; }
-    .upi-box { background:var(--cream); border:1px solid #ebe8dc; border-radius:12px; padding:15px; margin:12px 0 18px; }
-    .upi-box small { display:block; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; font-size:9px; font-weight:800; }
-    .upi-box strong { display:block; color:var(--green); font-size:17px; margin-top:5px; overflow-wrap:anywhere; }
-    .qr-placeholder { min-height:150px; border:1.5px dashed #c8d1c8; background:#fafbf8; border-radius:14px; display:grid; place-items:center; text-align:center; color:var(--muted); padding:20px; font-size:12px; }
-    .trustees { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-    .trustee { border:1px solid var(--line); border-radius:17px; padding:25px 18px; text-align:center; background:white; }
-    .trustee-avatar { width:66px; height:66px; margin:0 auto 15px; display:grid; place-items:center; border-radius:50%; background:var(--cream); color:var(--green); font-size:24px; }
-    .trustee h3 { color:var(--green); margin:0; font:500 21px Georgia,serif; }
-    .trustee p { color:var(--muted); font-size:11px; margin:5px 0 0; text-transform:uppercase; letter-spacing:.1em; }
-    .trustee.empty h3 { color:#9aa49b; font-family:inherit; font-size:13px; font-weight:600; }
-    .contact { background:var(--cream); }
-    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
-    .contact-info { display:grid; gap:14px; }
-    .contact-item { display:flex; gap:14px; align-items:flex-start; padding:17px; background:white; border:1px solid #eeece3; border-radius:13px; }
-    .contact-item b { color:var(--green); display:block; font-size:13px; }
-    .contact-item span { color:var(--muted); font-size:12px; }
-    .contact-message { background:var(--green); border-radius:20px; padding:32px; color:white; display:flex; flex-direction:column; justify-content:center; }
-    .contact-message h3 { font:500 30px Georgia,serif; margin:0 0 10px; }
-    .contact-message p { color:rgba(255,255,255,.7); font-size:14px; }
-    footer { background:#0b2b1e; color:rgba(255,255,255,.7); padding:28px 0; font-size:11px; }
-    footer .container { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
-    footer strong { color:white; letter-spacing:.1em; }
-    @media (max-width:850px) {
-      .links { display:none; position:absolute; left:0; right:0; top:76px; padding:18px 22px 24px; background:white; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:17px; }
-      .links.open { display:flex; }
-      .menu-btn { display:block; }
-      .nav > .btn { display:none; }
-      .about-grid,.donate-grid,.contact-grid { grid-template-columns:1fr; gap:25px; }
-      .service-grid { grid-template-columns:repeat(2,1fr); }
-      .trustees { grid-template-columns:repeat(2,1fr); }
-    }
-    @media (max-width:560px) {
-      .container { width:min(100% - 30px,1140px); }
-      .topbar .container { justify-content:center; text-align:center; }
-      .topbar .container span:last-child { display:none; }
-      .hero { padding:78px 0 70px; }
-      section { padding:65px 0; }
-      .service-grid,.gallery-grid { grid-template-columns:1fr; }
-      .service-card { min-height:0; }
-      .gallery-placeholder { min-height:150px; }
-      .about-panel { padding:28px; min-height:250px; }
-      .donate-card,.contact-message { padding:25px; }
-      .hero-note { margin-top:45px; }
-    }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d2d"><title>Mahanth Foundation</title>
+<style>
+:root{--g:#123d2d;--g2:#20583f;--gold:#d5ad59;--cream:#f7f5ed;--ink:#1d2922;--muted:#68756c;--line:#e5e9e2}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;font:15px/1.65 "Noto Sans Tamil",Inter,system-ui,sans-serif;color:var(--ink)}a{text-decoration:none;color:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;color:var(--g);font-weight:850;letter-spacing:.03em}.mark{width:42px;height:42px;border-radius:13px;background:var(--g);color:var(--gold);display:grid;place-items:center;font-size:22px}.brand small{display:block;font-size:9px;letter-spacing:.17em;color:var(--muted)}nav{display:flex;gap:20px;align-items:center;font-size:12px;font-weight:700;color:#46544b}nav a:hover{color:var(--g2)}.actions{display:flex;gap:9px;align-items:center}.btn,.lang{border:0;border-radius:30px;padding:12px 18px;font-weight:800;font-size:12px;cursor:pointer}.btn{background:var(--gold);color:#1d2c21}.lang{background:#fff;border:1px solid var(--line);color:var(--g)}.menu{display:none;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:20px;color:var(--g)}
+.hero{background:radial-gradient(circle at 85% 20%,#d5ad5929,transparent 28%),linear-gradient(130deg,#103626,#1e5a40);color:white;padding:100px 0 85px}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:850}.hero h1{font:500 clamp(43px,7vw,75px)/1.08 Georgia,serif;letter-spacing:-.04em;max-width:780px;margin:20px 0}.hero h1 em{color:var(--gold)}.hero p{max-width:600px;color:#ffffffc9;margin:0 0 28px}.hero .btn{display:inline-block;margin-right:8px}.outline{background:transparent;border:1px solid #ffffff66;color:white}
+section{padding:82px 0}.head{max-width:680px;margin-bottom:34px}.head .eyebrow{color:var(--g2)}h2{font:500 clamp(33px,4.5vw,48px)/1.14 Georgia,serif;color:var(--g);margin:12px 0}.head p,.copy p{color:var(--muted);font-size:14px}.about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.quote{background:var(--cream);border:1px solid #eeeadd;border-radius:22px;padding:36px;min-height:260px;display:flex;flex-direction:column;justify-content:center}.quote b{font:70px Georgia;color:var(--gold);line-height:.7}.quote blockquote{font:italic 26px/1.4 Georgia;color:var(--g);margin:20px 0}.services{background:var(--cream)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid #eeece3;border-radius:17px;padding:25px;transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 15px 35px #123d2d12}.icon{width:45px;height:45px;border-radius:13px;background:#f4efdf;display:grid;place-items:center;font-size:22px;margin-bottom:16px}.card h3{font:500 22px Georgia;color:var(--g);margin:0 0 8px}.card p{font-size:13px;color:var(--muted);margin:0}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.placeholder{height:170px;border:1.5px dashed #c6d0c6;border-radius:15px;background:linear-gradient(145deg,#fafbf8,#f0f4ed);display:grid;place-content:center;text-align:center;color:var(--muted);font-size:12px}.placeholder b{color:var(--g)}.placeholder span{font-size:27px}
+.donate{background:var(--g);color:white}.donate h2{color:white}.donate .head p{color:#ffffffb8}.donate-grid,.reviews-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:white;color:var(--ink);border-radius:18px;padding:28px}.panel h3{font:500 25px Georgia;color:var(--g);margin:0 0 8px}.panel p{color:var(--muted);font-size:13px}.upi{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:15px;margin:18px 0}.upi small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.12em}.upi strong{color:var(--g);font-size:17px}.qr{min-height:150px;border:1.5px dashed #c6d0c6;border-radius:12px;display:grid;place-content:center;text-align:center;color:var(--muted);background:#fafbf8}
+.trustees{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.person{text-align:center;border:1px solid var(--line);border-radius:16px;padding:23px 12px}.avatar{width:62px;height:62px;border-radius:50%;background:var(--cream);color:var(--g);display:grid;place-items:center;margin:0 auto 12px;font-size:23px}.person h3{font:500 20px Georgia;color:var(--g);margin:0}.person p{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:4px 0}
+.reviews{background:#fff}.form label{display:block;font-size:12px;font-weight:750;color:var(--g);margin:12px 0 5px}.form input,.form select,.form textarea{width:100%;padding:12px;border:1px solid #dce3dc;border-radius:10px;font:inherit;font-size:13px}.form textarea{min-height:100px;resize:vertical}.form button{margin-top:15px;background:var(--g);color:white}.review{background:var(--cream);border-radius:12px;padding:15px;margin-top:12px}.review b{color:var(--g)}.stars{color:#b58a32;letter-spacing:2px}.review p{margin:6px 0 0;color:var(--muted);font-size:13px}.note{font-size:10px;color:var(--muted);margin-top:12px}
+.contact{background:var(--cream)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.contactbox{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0;font-size:13px}.contactbox b{display:block;color:var(--g)}.contact-cta{background:var(--g);color:white;border-radius:18px;padding:30px;display:flex;flex-direction:column;justify-content:center}.contact-cta h3{font:500 30px Georgia;margin:0}.contact-cta p{color:#ffffffb8;font-size:13px}footer{background:#0b2b1e;color:#ffffffad;padding:25px 0;font-size:11px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}footer b{color:white;letter-spacing:.1em}
+@media(max-width:850px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:20px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}.actions .btn{display:none}.about,.donate-grid,.reviews-grid,.contact-grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){section{padding:62px 0}.cards,.gallery{grid-template-columns:1fr}.trustees{grid-template-columns:repeat(2,1fr)}.hero{padding:75px 0}.placeholder{height:145px}}
+</style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="container"><span>Serving with compassion · Building a better tomorrow</span><span>MAHANTH FOUNDATION</span></div>
-  </div>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#home" aria-label="Mahanth Foundation home">
-        <span class="brand-mark">✳</span>
-        <span>MAHANTH FOUNDATION<small>CARE • SERVICE • COMMUNITY</small></span>
-      </a>
-      <nav class="links" id="navLinks">
-        <a href="#about">About</a><a href="#initiatives">Our Work</a><a href="#gallery">Gallery</a><a href="#trustees">Trustees</a><a href="#contact">Contact</a>
-      </nav>
-      <a class="btn btn-gold" href="#donate">Donate Now</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="container">
-        <span class="eyebrow">A commitment to humanity</span>
-        <h1>Together, we can make <span>a difference.</span></h1>
-        <p>Mahanth Foundation is dedicated to serving people, supporting communities and creating meaningful change through compassion and action.</p>
-        <div class="hero-actions">
-          <a class="btn btn-gold" href="#donate">Support Our Mission&nbsp; ↗</a>
-          <a class="btn btn-outline" href="#initiatives">Explore Our Work</a>
-        </div>
-        <div class="hero-note">Small acts. Lasting impact.</div>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="container about-grid">
-        <div class="about-panel">
-          <div class="quote-mark">“</div>
-          <blockquote>Service to humanity is the foundation of a better society.</blockquote>
-          <small>Mahanth Foundation</small>
-        </div>
-        <div class="about-copy">
-          <span class="eyebrow">Who we are</span>
-          <h2>Working together for a brighter future.</h2>
-          <p>Mahanth Foundation works to bring positive change through service, care and community support. Our initiatives focus on helping people meet essential needs while building stronger, healthier and more supportive communities.</p>
-          <p>With the support of volunteers, donors and well-wishers, we aim to turn compassion into meaningful action.</p>
-          <div class="values">
-            <div class="value"><strong>Compassion</strong><span>People come first</span></div>
-            <div class="value"><strong>Commitment</strong><span>Action with purpose</span></div>
-            <div class="value"><strong>Community</strong><span>Stronger together</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="services" id="initiatives">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">What we do</span>
-          <h2>Our initiatives</h2>
-          <p>We focus on practical ways to support individuals, families and communities.</p>
-        </div>
-        <div class="service-grid">
-          <article class="service-card"><div class="service-icon">🍚</div><h3>Annadhanam</h3><p>Providing meals and food support to people in need, with dignity and care.</p></article>
-          <article class="service-card"><div class="service-icon">＋</div><h3>Health & Medical Care</h3><p>Supporting health and medical-care initiatives that help people access essential assistance.</p></article>
-          <article class="service-card"><div class="service-icon">🌱</div><h3>Environment</h3><p>Encouraging environmental responsibility and action to care for our surroundings.</p></article>
-          <article class="service-card"><div class="service-icon">🏛</div><h3>Community Renovation</h3><p>Helping renovate and improve community buildings and shared spaces.</p></article>
-          <article class="service-card"><div class="service-icon">📚</div><h3>Educational Funding</h3><p>Supporting education by providing funding assistance to students who need it.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="gallery">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Moments of impact</span>
-          <h2>Our gallery</h2>
-          <p>A glimpse of our activities and the people and communities we work alongside. Photos can be added here later.</p>
-        </div>
-        <div class="gallery-grid">
-          <div class="gallery-placeholder"><span>＋</span><strong>Annadhanam</strong><small>Activity photo placeholder</small></div>
-          <div class="gallery-placeholder"><span>＋</span><strong>Health & Medical Care</strong><small>Activity photo placeholder</small></div>
-          <div class="gallery-placeholder"><span>＋</span><strong>Environment</strong><small>Activity photo placeholder</small></div>
-          <div class="gallery-placeholder"><span>＋</span><strong>Community Renovation</strong><small>Activity photo placeholder</small></div>
-          <div class="gallery-placeholder"><span>＋</span><strong>Educational Support</strong><small>Activity photo placeholder</small></div>
-          <div class="gallery-placeholder"><span>＋</span><strong>Community Activities</strong><small>Activity photo placeholder</small></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="donate" id="donate">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Be part of the change</span>
-          <h2>Your support can make a difference.</h2>
-          <p>Every contribution can help support our initiatives and reach people who need assistance.</p>
-        </div>
-        <div class="donate-grid">
-          <div class="donate-card">
-            <h3>Make a donation</h3>
-            <p>Use the foundation's verified UPI details to make a contribution through Google Pay or any UPI-enabled payment app.</p>
-            <div class="upi-box"><small>GPay number / UPI ID</small><strong>To be added</strong></div>
-            <p><strong>Donation details will be updated here.</strong> Please verify the recipient name in your payment app before sending money.</p>
-            <a class="btn btn-green" href="#contact">Contact Us About Donations</a>
-          </div>
-          <div class="donate-card">
-            <h3>Scan & contribute</h3>
-            <p>A UPI QR code can be placed here once it is provided.</p>
-            <div class="qr-placeholder">＋<br>UPI QR code placeholder</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="trustees">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Our leadership</span>
-          <h2>Board of Trustees</h2>
-          <p>Guided by a commitment to service, responsibility and the well-being of our community.</p>
-        </div>
-        <div class="trustees">
-          <article class="trustee"><div class="trustee-avatar">R</div><h3>Raja</h3><p>Founder</p></article>
-          <article class="trustee empty"><div class="trustee-avatar">＋</div><h3>Trustee</h3><p>To be announced</p></article>
-          <article class="trustee empty"><div class="trustee-avatar">＋</div><h3>Trustee</h3><p>To be announced</p></article>
-          <article class="trustee empty"><div class="trustee-avatar">＋</div><h3>Trustee</h3><p>To be announced</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div class="container contact-grid">
-        <div>
-          <div class="section-head">
-            <span class="eyebrow">Get in touch</span>
-            <h2>Let's make a difference together.</h2>
-            <p>Have a question, want to volunteer or wish to support our work? Reach out to the foundation.</p>
-          </div>
-          <div class="contact-info">
-            <div class="contact-item"><span>✉</span><div><b>Email</b><span>Email address to be added</span></div></div>
-            <div class="contact-item"><span>☎</span><div><b>Phone</b><span>Contact number to be added</span></div></div>
-            <div class="contact-item"><span>⌖</span><div><b>Address</b><span>Foundation address to be added</span></div></div>
-          </div>
-        </div>
-        <div class="contact-message">
-          <h3>Every helping hand matters.</h3>
-          <p>Whether you contribute your time, resources or encouragement, you can be part of the positive change we work towards.</p>
-          <a class="btn btn-gold" href="#donate" style="align-self:flex-start">Support the Foundation ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <span><strong>MAHANTH FOUNDATION</strong> · Care • Service • Community</span>
-      <span>© <span id="year"></span> Mahanth Foundation. All rights reserved.</span>
-    </div>
-  </footer>
-
-  <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
-    menuBtn.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(isOpen));
-      menuBtn.textContent = isOpen ? '×' : '☰';
-    });
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.textContent = '☰';
-      });
-    });
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="mark">✳</span><span>MAHANTH FOUNDATION<small data-en="CARE • SERVICE • COMMUNITY" data-ta="அக்கறை • சேவை • சமூகம்">CARE • SERVICE • COMMUNITY</small></span></a>
+<nav id="nav"><a href="#about" data-en="About" data-ta="எங்களைப் பற்றி">About</a><a href="#work" data-en="Our Work" data-ta="எங்கள் பணிகள்">Our Work</a><a href="#gallery" data-en="Gallery" data-ta="புகைப்படங்கள்">Gallery</a><a href="#reviews" data-en="Reviews" data-ta="மதிப்புரைகள்">Reviews</a><a href="#trustees" data-en="Trustees" data-ta="அறங்காவலர்கள்">Trustees</a><a href="#contact" data-en="Contact" data-ta="தொடர்பு">Contact</a></nav>
+<div class="actions"><button class="lang" id="lang">தமிழ்</button><a class="btn" href="#donate" data-en="Donate Now" data-ta="நன்கொடை">Donate Now</a><button class="menu" id="menu" aria-label="Menu">☰</button></div>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap"><div class="eyebrow" data-en="A commitment to humanity" data-ta="மனிதநேயத்திற்கான அர்ப்பணிப்பு">A commitment to humanity</div><h1><span data-en="Together, we can make" data-ta="ஒன்றிணைந்து நாம் உருவாக்கலாம்">Together, we can make</span> <em data-en="a difference." data-ta="ஒரு மாற்றத்தை.">a difference.</em></h1><p data-en="Mahanth Foundation is dedicated to serving people, supporting communities and creating meaningful change through compassion and action." data-ta="மஹந்த் அறக்கட்டளை அன்பும் செயல்பாடும் மூலம் மக்களுக்கு சேவை செய்து, சமூகங்களை ஆதரித்து, அர்த்தமுள்ள மாற்றத்தை உருவாக்க அர்ப்பணிக்கப்பட்டுள்ளது.">Mahanth Foundation is dedicated to serving people, supporting communities and creating meaningful change through compassion and action.</p><a class="btn" href="#donate" data-en="Support Our Mission ↗" data-ta="எங்கள் நோக்கத்திற்கு ஆதரவு ↗">Support Our Mission ↗</a><a class="btn outline" href="#work" data-en="Explore Our Work" data-ta="எங்கள் பணிகளைப் பாருங்கள்">Explore Our Work</a></div></section>
+<section id="about"><div class="wrap about"><div class="quote"><b>“</b><blockquote data-en="Service to humanity is the foundation of a better society." data-ta="மனிதகுலத்திற்கான சேவையே சிறந்த சமூகத்தின் அடித்தளம்.">Service to humanity is the foundation of a better society.</blockquote></div><div class="copy"><div class="eyebrow" data-en="Who we are" data-ta="நாங்கள் யார்">Who we are</div><h2 data-en="Working together for a brighter future." data-ta="ஒளிமயமான எதிர்காலத்திற்காக ஒன்றிணைந்து செயல்படுவோம்.">Working together for a brighter future.</h2><p data-en="Mahanth Foundation works to bring positive change through service, care and community support. Our initiatives focus on helping people meet essential needs while building stronger, healthier and more supportive communities." data-ta="மஹந்த் அறக்கட்டளை சேவை, பராமரிப்பு மற்றும் சமூக ஆதரவு மூலம் நேர்மறையான மாற்றத்தை உருவாக்குகிறது. மக்களின் அடிப்படைத் தேவைகளைப் பூர்த்தி செய்து, வலுவான மற்றும் ஆரோக்கியமான சமூகங்களை உருவாக்குவதே எங்கள் நோக்கம்.">Mahanth Foundation works to bring positive change through service, care and community support. Our initiatives focus on helping people meet essential needs while building stronger, healthier and more supportive communities.</p><p data-en="With the support of volunteers, donors and well-wishers, we aim to turn compassion into meaningful action." data-ta="தன்னார்வலர்கள், நன்கொடையாளர்கள் மற்றும் நல்விரும்பிகளின் ஆதரவுடன், அன்பை அர்த்தமுள்ள செயலாக மாற்ற முயல்கிறோம்.">With the support of volunteers, donors and well-wishers, we aim to turn compassion into meaningful action.</p></div></div></section>
+<section class="services" id="work"><div class="wrap"><div class="head"><div class="eyebrow" data-en="What we do" data-ta="நாங்கள் செய்வது">What we do</div><h2 data-en="Our initiatives" data-ta="எங்கள் சேவைத் திட்டங்கள்">Our initiatives</h2><p data-en="Practical ways to support individuals, families and communities." data-ta="தனிநபர்கள், குடும்பங்கள் மற்றும் சமூகங்களுக்கு நடைமுறை வழிகளில் ஆதரவளிக்கிறோம்.">Practical ways to support individuals, families and communities.</p></div><div class="cards">
+<article class="card"><div class="icon">🍚</div><h3 data-en="Annadhanam" data-ta="அன்னதானம்">Annadhanam</h3><p data-en="Providing meals and food support to people in need, with dignity and care." data-ta="தேவைப்படுவோருக்கு மரியாதையுடனும் அக்கறையுடனும் உணவு வழங்குதல்.">Providing meals and food support to people in need, with dignity and care.</p></article>
+<article class="card"><div class="icon">＋</div><h3 data-en="Health & Medical Care" data-ta="சுகாதாரம் மற்றும் மருத்துவ உதவி">Health & Medical Care</h3><p data-en="Supporting health and medical initiatives that help people access essential assistance." data-ta="அத்தியாவசிய மருத்துவ உதவியை மக்கள் பெற ஆதரவு அளித்தல்.">Supporting health and medical initiatives that help people access essential assistance.</p></article>
+<article class="card"><div class="icon">🌱</div><h3 data-en="Environment" data-ta="சுற்றுச்சூழல்">Environment</h3><p data-en="Encouraging environmental responsibility and action to care for our surroundings." data-ta="சுற்றுச்சூழலைப் பாதுகாக்கும் பொறுப்புணர்வையும் செயல்பாடுகளையும் ஊக்குவித்தல்.">Encouraging environmental responsibility and action to care for our surroundings.</p></article>
+<article class="card"><div class="icon">🏛</div><h3 data-en="Community Building Renovation" data-ta="சமூகக் கட்டிடப் புதுப்பிப்பு">Community Building Renovation</h3><p data-en="Helping renovate and improve community buildings and shared spaces." data-ta="சமூகக் கட்டிடங்கள் மற்றும் பொதுப் பயன்பாட்டு இடங்களைப் புதுப்பிக்க உதவுதல்.">Helping renovate and improve community buildings and shared spaces.</p></article>
+<article class="card"><div class="icon">📚</div><h3 data-en="Educational Funding" data-ta="கல்வி நிதியுதவி">Educational Funding</h3><p data-en="Supporting education by providing funding assistance to students who need it." data-ta="தேவைப்படும் மாணவர்களுக்கு கல்வி நிதியுதவி வழங்குதல்.">Supporting education by providing funding assistance to students who need it.</p></article>
+</div></div></section>
+<section id="gallery"><div class="wrap"><div class="head"><div class="eyebrow" data-en="Moments of impact" data-ta="மாற்றத்தின் தருணங்கள்">Moments of impact</div><h2 data-en="Our gallery" data-ta="புகைப்படத் தொகுப்பு">Our gallery</h2><p data-en="Photos of our activities can be added here later." data-ta="எங்கள் செயல்பாடுகளின் புகைப்படங்களைப் பின்னர் இங்கே சேர்க்கலாம்.">Photos of our activities can be added here later.</p></div><div class="gallery">
+<div class="placeholder"><span>＋</span><b data-en="Annadhanam" data-ta="அன்னதானம்">Annadhanam</b><small data-en="Photo to be added" data-ta="புகைப்படம் பின்னர் சேர்க்கப்படும்">Photo to be added</small></div><div class="placeholder"><span>＋</span><b data-en="Medical Care" data-ta="மருத்துவ உதவி">Medical Care</b><small data-en="Photo to be added" data-ta="புகைப்படம் பின்னர் சேர்க்கப்படும்">Photo to be added</small></div><div class="placeholder"><span>＋</span><b data-en="Environment" data-ta="சுற்றுச்சூழல்">Environment</b><small data-en="Photo to be added" data-ta="புகைப்படம் பின்னர் சேர்க்கப்படும்">Photo to be added</small></div><div class="placeholder"><span>＋</span><b data-en="Community Renovation" data-ta="சமூகப் புதுப்பிப்பு">Community Renovation</b><small data-en="Photo to be added" data-ta="புகைப்படம் பின்னர் சேர்க்கப்படும்">Photo to be added</small></div><div class="placeholder"><span>＋</span><b data-en="Education" data-ta="கல்வி">Education</b><small data-en="Photo to be added" data-ta="புகைப்படம் பின்னர் சேர்க்கப்படும்">Photo to be added</small></div><div class="placeholder"><span>＋</span><b data-en="Community Activities" data-ta="சமூகச் செயல்பாடுகள்">Community Activities</b><small data-en="Photo to be added" data-ta="புகைப்படம் பின்னர் சேர்க்கப்படும்">Photo to be added</small></div>
+</div></div></section>
+<section class="donate" id="donate"><div class="wrap"><div class="head"><div class="eyebrow" data-en="Be part of the change" data-ta="மாற்றத்தின் ஒரு பகுதியாகுங்கள்">Be part of the change</div><h2 data-en="Your support can make a difference." data-ta="உங்கள் ஆதரவு மாற்றத்தை உருவாக்கும்.">Your support can make a difference.</h2><p data-en="Every contribution can help support our initiatives and reach people who need assistance." data-ta="ஒவ்வொரு பங்களிப்பும் எங்கள் சேவைத் திட்டங்களுக்கு உதவி செய்து, ஆதரவு தேவைப்படுவோரைச் சென்றடைய உதவும்.">Every contribution can help support our initiatives and reach people who need assistance.</p></div><div class="donate-grid"><div class="panel"><h3 data-en="Make a donation" data-ta="நன்கொடை வழங்குங்கள்">Make a donation</h3><p data-en="Donate through Google Pay or any UPI-enabled payment app using the foundation's verified details." data-ta="அறக்கட்டளையின் சரிபார்க்கப்பட்ட விவரங்களைப் பயன்படுத்தி Google Pay அல்லது UPI செயலி மூலம் நன்கொடை வழங்கலாம்.">Donate through Google Pay or any UPI-enabled payment app using the foundation's verified details.</p><div class="upi"><small data-en="GPay number / UPI ID" data-ta="GPay எண் / UPI ID">GPay number / UPI ID</small><strong data-en="To be added" data-ta="பின்னர் சேர்க்கப்படும்">To be added</strong></div><p data-en="Payment details will be updated here. Verify the recipient name before sending money." data-ta="பணம் அனுப்புவதற்கு முன் பெறுநரின் பெயரைச் சரிபார்க்கவும். நன்கொடை விவரங்கள் பின்னர் சேர்க்கப்படும்.">Payment details will be updated here. Verify the recipient name before sending money.</p></div><div class="panel"><h3 data-en="Scan & contribute" data-ta="ஸ்கேன் செய்து நன்கொடை வழங்குங்கள்">Scan & contribute</h3><p data-en="The UPI QR code will be placed here when provided." data-ta="UPI QR குறியீடு கிடைத்ததும் இங்கே சேர்க்கப்படும்.">The UPI QR code will be placed here when provided.</p><div class="qr">＋<br><span data-en="UPI QR code placeholder" data-ta="UPI QR குறியீடு இடம்">UPI QR code placeholder</span></div></div></div></div></section>
+<section class="reviews" id="reviews"><div class="wrap"><div class="head"><div class="eyebrow" data-en="Voices from our community" data-ta="எங்கள் சமூகத்தின் கருத்துகள்">Voices from our community</div><h2 data-en="Reviews & experiences" data-ta="மதிப்புரைகள் மற்றும் அனுபவங்கள்">Reviews & experiences</h2><p data-en="Share your experience with Mahanth Foundation. Your feedback helps us learn and serve better." data-ta="மஹந்த் அறக்கட்டளையுடனான உங்கள் அனுபவத்தைப் பகிருங்கள். உங்கள் கருத்துகள் எங்கள் சேவையை மேம்படுத்த உதவும்.">Share your experience with Mahanth Foundation. Your feedback helps us learn and serve better.</p></div><div class="reviews-grid"><form class="panel form" id="reviewForm"><h3 data-en="Write a review" data-ta="மதிப்புரை எழுதுங்கள்">Write a review</h3><label for="rname" data-en="Your name" data-ta="உங்கள் பெயர்">Your name</label><input id="rname" name="name" maxlength="60" required><label for="rating" data-en="Rating" data-ta="மதிப்பீடு">Rating</label><select id="rating" name="rating"><option value="5">★★★★★ — 5</option><option value="4">★★★★☆ — 4</option><option value="3">★★★☆☆ — 3</option><option value="2">★★☆☆☆ — 2</option><option value="1">★☆☆☆☆ — 1</option></select><label for="rmessage" data-en="Your review" data-ta="உங்கள் மதிப்புரை">Your review</label><textarea id="rmessage" name="message" maxlength="700" required></textarea><button class="btn" type="submit" data-en="Submit review" data-ta="மதிப்புரையைச் சமர்ப்பிக்கவும்">Submit review</button><div class="note" data-en="Note: Reviews are stored only in this browser on this device. A shared public review system needs a secure backend." data-ta="குறிப்பு: மதிப்புரைகள் இந்தச் சாதனத்தின் உலாவியில் மட்டுமே சேமிக்கப்படும். அனைவருக்கும் தெரியும் பொதுவான மதிப்புரை அமைப்பிற்கு பாதுகாப்பான சர்வர் தேவை.">Note: Reviews are stored only in this browser on this device. A shared public review system needs a secure backend.</div></form><div class="panel"><h3 data-en="Community reviews" data-ta="சமூகத்தின் மதிப்புரைகள்">Community reviews</h3><div id="reviewList"><p data-en="No reviews yet. Be the first to share your experience." data-ta="இன்னும் மதிப்புரைகள் இல்லை. உங்கள் அனுபவத்தை முதலில் பகிருங்கள்.">No reviews yet. Be the first to share your experience.</p></div></div></div></div></section>
+<section id="trustees"><div class="wrap"><div class="head"><div class="eyebrow" data-en="Our leadership" data-ta="எங்கள் தலைமை">Our leadership</div><h2 data-en="Board of Trustees" data-ta="அறங்காவலர் குழு">Board of Trustees</h2><p data-en="Guided by a commitment to service, responsibility and community well-being." data-ta="சேவை, பொறுப்பு மற்றும் சமூக நலன் ஆகியவற்றை அடிப்படையாகக் கொண்டு செயல்படுகிறோம்.">Guided by a commitment to service, responsibility and community well-being.</p></div><div class="trustees"><div class="person"><div class="avatar">R</div><h3>Raja</h3><p data-en="Founder" data-ta="நிறுவனர்">Founder</p></div><div class="person"><div class="avatar">＋</div><h3 data-en="Trustee" data-ta="அறங்காவலர்">Trustee</h3><p data-en="To be announced" data-ta="பின்னர் அறிவிக்கப்படும்">To be announced</p></div><div class="person"><div class="avatar">＋</div><h3 data-en="Trustee" data-ta="அறங்காவலர்">Trustee</h3><p data-en="To be announced" data-ta="பின்னர் அறிவிக்கப்படும்">To be announced</p></div><div class="person"><div class="avatar">＋</div><h3 data-en="Trustee" data-ta="அறங்காவலர்">Trustee</h3><p data-en="To be announced" data-ta="பின்னர் அறிவிக்கப்படும்">To be announced</p></div></div></div></section>
+<section class="contact" id="contact"><div class="wrap contact-grid"><div><div class="head"><div class="eyebrow" data-en="Get in touch" data-ta="தொடர்புகொள்ளுங்கள்">Get in touch</div><h2 data-en="Let's make a difference together." data-ta="ஒன்றிணைந்து மாற்றத்தை உருவாக்குவோம்.">Let's make a difference together.</h2><p data-en="Have a question, want to volunteer or wish to support our work? Reach out to the foundation." data-ta="கேள்விகள், தன்னார்வ சேவை அல்லது எங்கள் பணிகளுக்கு ஆதரவு அளிக்க விரும்பினால் அறக்கட்டளையைத் தொடர்புகொள்ளுங்கள்.">Have a question, want to volunteer or wish to support our work? Reach out to the foundation.</p></div><div class="contactbox"><b data-en="Email" data-ta="மின்னஞ்சல்">Email</b><span data-en="Email address to be added" data-ta="மின்னஞ்சல் முகவரி பின்னர் சேர்க்கப்படும்">Email address to be added</span></div><div class="contactbox"><b data-en="Phone" data-ta="தொலைபேசி">Phone</b><span data-en="Contact number to be added" data-ta="தொலைபேசி எண் பின்னர் சேர்க்கப்படும்">Contact number to be added</span></div><div class="contactbox"><b data-en="Address" data-ta="முகவரி">Address</b><span data-en="Foundation address to be added" data-ta="அறக்கட்டளையின் முகவரி பின்னர் சேர்க்கப்படும்">Foundation address to be added</span></div></div><div class="contact-cta"><h3 data-en="Every helping hand matters." data-ta="ஒவ்வொரு உதவிக்கரமும் முக்கியம்.">Every helping hand matters.</h3><p data-en="Your time, resources or encouragement can be part of the positive change we work towards." data-ta="உங்கள் நேரம், வளங்கள் அல்லது ஊக்கம் நல்ல மாற்றத்தை உருவாக்க உதவும்.">Your time, resources or encouragement can be part of the positive change we work towards.</p><a class="btn" href="#donate" data-en="Support the Foundation ↗" data-ta="அறக்கட்டளைக்கு ஆதரவு ↗">Support the Foundation ↗</a></div></div></section>
+</main><footer><div class="wrap"><b>MAHANTH FOUNDATION</b><span>© <span id="year"></span> <span data-en="All rights reserved." data-ta="அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.">All rights reserved.</span></span></div></footer>
+<script>
+let language=localStorage.getItem('mf-lang')||'en';
+const langButton=document.getElementById('lang');
+function setLanguage(next){language=next;document.documentElement.lang=next;document.querySelectorAll('[data-en][data-ta]').forEach(el=>el.textContent=el.dataset[next]);langButton.textContent=next==='en'?'தமிழ்':'English';localStorage.setItem('mf-lang',next);document.title=next==='ta'?'மஹந்த் அறக்கட்டளை':'Mahanth Foundation';}
+langButton.addEventListener('click',()=>setLanguage(language==='en'?'ta':'en'));
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');menu.addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+const form=document.getElementById('reviewForm'),list=document.getElementById('reviewList');
+function getReviews(){try{return JSON.parse(localStorage.getItem('mf-reviews')||'[]')}catch{return[]}}
+function showReviews(){const items=getReviews();list.replaceChildren();if(!items.length){const p=document.createElement('p');p.textContent=language==='ta'?'இன்னும் மதிப்புரைகள் இல்லை. உங்கள் அனுபவத்தை முதலில் பகிருங்கள்.':'No reviews yet. Be the first to share your experience.';list.append(p);return}items.slice().reverse().forEach(item=>{const box=document.createElement('div');box.className='review';const title=document.createElement('b');title.textContent=item.name+'  ';const stars=document.createElement('span');stars.className='stars';stars.textContent='★'.repeat(item.rating)+'☆'.repeat(5-item.rating);const msg=document.createElement('p');msg.textContent=item.message;box.append(title,stars,msg);list.append(box)})}
+form.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(form),name=String(data.get('name')).trim(),message=String(data.get('message')).trim();if(!name||!message)return;const items=getReviews();items.push({name,message,rating:Number(data.get('rating'))||5});localStorage.setItem('mf-reviews',JSON.stringify(items.slice(-50)));form.reset();showReviews()});
+setLanguage(language);showReviews();
+</script></body></html>
